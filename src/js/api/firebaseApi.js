@@ -70,7 +70,7 @@ export const fetchKey = async (initialKey) => {
   Raven.captureBreadcrumb({
     message: 'Loading intro.',
     category: 'info',
-    data: { initialKey, source: introsApiUrl ? 'intros' : 'firebase' },
+    data: { source: introsApiUrl ? 'intros' : 'firebase' },
   });
 
   // Prefer the unified store; fall back to Firebase on miss/error so a not-yet-
@@ -80,7 +80,7 @@ export const fetchKey = async (initialKey) => {
     try {
       opening = await _fetchFromIntros(rawkey);
     } catch (error) {
-      Raven.captureException(error);
+      Raven.captureException(new Error('Intro lookup failed'));
     }
   }
   if (!opening) {
@@ -88,7 +88,7 @@ export const fetchKey = async (initialKey) => {
   }
 
   if (!opening) {
-    const error = new Error(`Opening not found: ${initialKey}`);
+    const error = new Error('Opening not found');
     Raven.captureException(error);
     return opening;
   }
@@ -116,7 +116,7 @@ export const saveOpening = async (opening) => {
     try {
       await Http(introsApiUrl).put(`/openings/${key}.json`, opening);
     } catch (error) {
-      Raven.captureException(error);
+      Raven.captureException(new Error('Mirror failed'));
     }
   }
 

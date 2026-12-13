@@ -11,16 +11,16 @@
     "change-time-factor": "./changeTime.sh",
     "clear": "rm -rf dist .parcel-cache",
     "copy-static": "cp src/robots.txt src/sitemap.xml src/llms.txt dist/",
-    "build": "npm run clear && parcel build ./src/index.html --public-url / && npm run copy-static",
-    "build-renderer": "APPLICATION_MODE=renderer npm run build -- --no-source-maps",
+    "build": "npm run clear && parcel build ./src/index.html --public-url / --no-source-maps && npm run copy-static",
+    "build-renderer": "APPLICATION_MODE=renderer npm run build",
     "start-renderer": "http-server dist -p 3000",
-    "build-dev": "npm run build --public-url /",
+    "build-dev": "npm run build",
     "start": "parcel ./src/index.html --port 8080 --no-hmr",
-    "test": "echo \"No tests configured\"",
-    "test:watch": "npm test --watchAll",
-    "test:coverage": "npm test --coverage",
-    "test:coverage:results": "google-chrome coverage/lcov-report/index.html",
-    "lint": "eslint src/"
+    "test": "node --test test/*.test.cjs",
+    "lint": "eslint src/",
+    "test:watch": "node --test --watch test/*.test.cjs",
+    "test:coverage": "node --experimental-test-coverage --test test/*.test.cjs",
+    "lint:fix": "npm run lint -- --fix"
   },
   "devDependencies": {
     "@babel/core": "^7.24.0",
@@ -39,11 +39,11 @@
   },
   "dependencies": {
     "@parcel/transformer-jsonld": "^2.16.4",
-    "axios": "^0.18.1",
+    "axios": "^1.22.0",
     "bowser": "^2.6.1",
     "clappr": "^0.3.6",
     "classnames": "^2.5.1",
-    "dompurify": "^3.0.6",
+    "dompurify": "^3.5.1",
     "fscreen": "^1.0.2",
     "fullscreen-polyfill": "^1.0.2",
     "humanize-duration": "^3.18.0",
@@ -57,7 +57,16 @@
     "react-router-dom": "^4.3.1",
     "react-tooltip": "^3.11.1",
     "react-youtube": "^7.5.0",
-    "sweetalert2": "7.17"
+    "sweetalert2": "7.17",
+    "raven-js": "3.27.2"
   },
-  "browserslist": "> 0.5%, last 2 versions, not dead"
+  "browserslist": "> 0.5%, last 2 versions, not dead",
+  "overrides": {
+    "eslint": {
+      "file-entry-cache": "8.0.0"
+    },
+    "stylus": {
+      "glob": "14.0.9"
+    }
+  }
 }
